@@ -50,28 +50,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <main class="page-wrap">
     <div class="hero-outer">
 
-        <!-- Card background -->
+        <!-- Green card background -->
         <div class="hero-bg"></div>
 
-        <!-- Decorative grafismo SVG -->
-        <svg class="hero-grafismo" viewBox="0 0 633 503" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <defs>
-                <linearGradient id="gMain" x1="0" y1="0.25" x2="1" y2="0.05">
-                    <stop offset="0%"   stop-color="#39FF00" stop-opacity="0"/>
-                    <stop offset="30%"  stop-color="#39FF00" stop-opacity="0.04"/>
-                    <stop offset="55%"  stop-color="#39FF00" stop-opacity="0.22"/>
-                    <stop offset="78%"  stop-color="#39FF00" stop-opacity="0.62"/>
-                    <stop offset="100%" stop-color="#39FF00" stop-opacity="0.97"/>
-                </linearGradient>
-                <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
-                    <feGaussianBlur stdDeviation="10"/>
-                </filter>
-            </defs>
-            <path d="M 608.9 8.2 L 578.8 0.0 L 552.6 11.4 L 444.2 132.8 L 351.7 253.9 L 372.6 145.3 L 398.7 70.5 L 393.5 42.0 L 374.8 23.2 L 356.5 17.9 L 334.3 22.1 L 223.2 97.7 L 237.2 55.3 L 234.1 30.4 L 213.6 7.4 L 183.4 2.8 L 149.4 15.6 L 108.3 39.7 L 45.6 98.4 L 78.8 130.6 L 98.1 182.4 L 115.3 158.9 L 98.0 272.5 L 107.6 296.3 L 128.3 311.4 L 152.5 313.1 L 173.7 302.3 L 215.7 234.9 L 271.8 177.9 L 253.1 297.3 L 237.7 447.7 L 241.2 472.4 L 257.8 493.8 L 275.2 501.9 L 295.2 502.6 L 313.1 495.5 L 326.1 483.1 L 375.2 387.0 L 440.8 287.3 L 523.7 181.3 L 621.9 70.9 L 627.6 37.1 L 621.1 21.0 Z"
-                  fill="url(#gMain)" filter="url(#glow)" opacity="0.5"/>
-            <path d="M 608.9 8.2 L 578.8 0.0 L 552.6 11.4 L 444.2 132.8 L 351.7 253.9 L 372.6 145.3 L 398.7 70.5 L 393.5 42.0 L 374.8 23.2 L 356.5 17.9 L 334.3 22.1 L 223.2 97.7 L 237.2 55.3 L 234.1 30.4 L 213.6 7.4 L 183.4 2.8 L 149.4 15.6 L 108.3 39.7 L 45.6 98.4 L 78.8 130.6 L 98.1 182.4 L 115.3 158.9 L 98.0 272.5 L 107.6 296.3 L 128.3 311.4 L 152.5 313.1 L 173.7 302.3 L 215.7 234.9 L 271.8 177.9 L 253.1 297.3 L 237.7 447.7 L 241.2 472.4 L 257.8 493.8 L 275.2 501.9 L 295.2 502.6 L 313.1 495.5 L 326.1 483.1 L 375.2 387.0 L 440.8 287.3 L 523.7 181.3 L 621.9 70.9 L 627.6 37.1 L 621.1 21.0 Z"
-                  fill="url(#gMain)"/>
-        </svg>
+        <!-- Real grafismo asset (loaded as img — no inline style, no CDN) -->
+        <img class="hero-grafismo"
+             src="assets/grafismo.svg"
+             alt=""
+             aria-hidden="true"
+             width="633"
+             height="503">
 
         <!-- Content grid -->
         <div class="hero-grid">
