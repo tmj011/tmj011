@@ -21,32 +21,7 @@ $partner = 'Quite Já — Parceria comercial Nio — CNPJ 06.145.272/0001-66';
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="<?= debt_escape(app_csrf_token()) ?>">
 <title>Negociar contas · Quite Já</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        forest: { DEFAULT: '#152f1e', dark: '#0e2016', mid: '#1e4229' },
-        lime:   '#3ecf6b',
-        cream:  '#f5f1ea',
-      },
-      fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','sans-serif'] }
-    }
-  }
-};
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-  /* active nav underline */
-  .nav-active { position:relative; font-weight:700; color:#152f1e; }
-  .nav-active::after { content:''; position:absolute; bottom:-1px; left:0; right:0; height:2px; background:#152f1e; border-radius:2px 2px 0 0; }
-  /* PIX badge clip */
-  .pix-badge { border-radius:0 12px 0 10px; }
-  /* modal backdrop */
-  dialog::backdrop { background:rgba(0,0,0,.55); backdrop-filter:blur(4px); }
-</style>
+<link rel="stylesheet" href="assets/negociar-layout.css">
 </head>
 <body class="flex min-h-screen flex-col bg-cream font-sans text-gray-900 antialiased">
 

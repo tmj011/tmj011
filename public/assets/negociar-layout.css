@@ -1,0 +1,329 @@
+/* ── Color palette ──────────────────────────────────────────────── */
+:root {
+  --forest:       #152f1e;
+  --forest-dark:  #0e2016;
+  --forest-mid:   #1e4229;
+  --lime:         #3ecf6b;
+  --cream:        #f5f1ea;
+}
+
+/* ── Base reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #111827;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+img, svg { display: block; }
+button, input, textarea, select { font: inherit; }
+a { text-decoration: none; }
+
+/* ── Display ────────────────────────────────────────────────────── */
+.flex        { display: flex; }
+.grid        { display: grid; }
+.block       { display: block; }
+.inline-flex { display: inline-flex; }
+.hidden      { display: none; }
+
+/* ── Position ───────────────────────────────────────────────────── */
+.relative { position: relative; }
+.absolute { position: absolute; }
+
+/* ── Flexbox / Grid ─────────────────────────────────────────────── */
+.flex-col  { flex-direction: column; }
+.flex-row  { flex-direction: row; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-1    { flex: 1 1 0%; }
+.shrink-0  { flex-shrink: 0; }
+
+.items-center  { align-items: center; }
+.items-start   { align-items: flex-start; }
+.items-end     { align-items: flex-end; }
+.items-stretch { align-items: stretch; }
+
+.justify-center  { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-end     { justify-content: flex-end; }
+
+.place-items-center { place-items: center; }
+
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.space-y-4 > * + * { margin-top: 1rem; }
+
+/* ── Gap ────────────────────────────────────────────────────────── */
+.gap-1   { gap: 0.25rem; }
+.gap-1\.5 { gap: 0.375rem; }
+.gap-2   { gap: 0.5rem; }
+.gap-2\.5 { gap: 0.625rem; }
+.gap-3   { gap: 0.75rem; }
+.gap-4   { gap: 1rem; }
+.gap-5   { gap: 1.25rem; }
+.gap-7   { gap: 1.75rem; }
+
+/* ── Width ──────────────────────────────────────────────────────── */
+.w-full  { width: 100%; }
+.w-3     { width: 0.75rem; }
+.w-3\.5  { width: 0.875rem; }
+.w-4     { width: 1rem; }
+.w-5     { width: 1.25rem; }
+.w-9     { width: 2.25rem; }
+.w-11    { width: 2.75rem; }
+.w-52    { width: 13rem; }
+.w-\[calc\(100\%-2rem\)\] { width: calc(100% - 2rem); }
+
+/* ── Height ─────────────────────────────────────────────────────── */
+.h-3     { height: 0.75rem; }
+.h-3\.5  { height: 0.875rem; }
+.h-4     { height: 1rem; }
+.h-5     { height: 1.25rem; }
+.h-9     { height: 2.25rem; }
+.h-10    { height: 2.5rem; }
+.h-11    { height: 2.75rem; }
+.h-12    { height: 3rem; }
+.h-52    { height: 13rem; }
+.min-h-screen   { min-height: 100vh; }
+.max-h-\[90vh\] { max-height: 90vh; }
+.h-\[72px\]     { height: 72px; }
+
+/* ── Max-width ──────────────────────────────────────────────────── */
+.max-w-xl  { max-width: 36rem; }
+.max-w-md  { max-width: 28rem; }
+.max-w-3xl { max-width: 48rem; }
+.max-w-5xl { max-width: 64rem; }
+.mx-auto   { margin-left: auto; margin-right: auto; }
+
+/* ── Overflow ───────────────────────────────────────────────────── */
+.overflow-hidden { overflow: hidden; }
+.overflow-y-auto { overflow-y: auto; }
+
+/* ── Cursor ─────────────────────────────────────────────────────── */
+.cursor-pointer     { cursor: pointer; }
+.cursor-not-allowed { cursor: not-allowed; }
+
+/* ── Padding ────────────────────────────────────────────────────── */
+.p-0     { padding: 0; }
+.p-3     { padding: 0.75rem; }
+.p-3\.5  { padding: 0.875rem; }
+.p-4     { padding: 1rem; }
+.p-6     { padding: 1.5rem; }
+.p-7     { padding: 1.75rem; }
+.p-8     { padding: 2rem; }
+.p-10    { padding: 2.5rem; }
+
+.px-2  { padding-left: 0.5rem;  padding-right: 0.5rem; }
+.px-3  { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-4  { padding-left: 1rem;    padding-right: 1rem; }
+.px-5  { padding-left: 1.25rem; padding-right: 1.25rem; }
+.px-6  { padding-left: 1.5rem;  padding-right: 1.5rem; }
+.px-8  { padding-left: 2rem;    padding-right: 2rem; }
+
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+.py-3    { padding-top: 0.75rem;  padding-bottom: 0.75rem; }
+.py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+.py-8    { padding-top: 2rem;     padding-bottom: 2rem; }
+.py-10   { padding-top: 2.5rem;   padding-bottom: 2.5rem; }
+.py-14   { padding-top: 3.5rem;   padding-bottom: 3.5rem; }
+
+.pt-6  { padding-top: 1.5rem; }
+.pt-14 { padding-top: 3.5rem; }
+.pb-5  { padding-bottom: 1.25rem; }
+
+/* ── Margin ─────────────────────────────────────────────────────── */
+.mt-0\.5 { margin-top: 0.125rem; }
+.mt-1    { margin-top: 0.25rem; }
+.mt-1\.5 { margin-top: 0.375rem; }
+.mt-3    { margin-top: 0.75rem; }
+.mt-4    { margin-top: 1rem; }
+.mt-5    { margin-top: 1.25rem; }
+.mt-8    { margin-top: 2rem; }
+.mb-3    { margin-bottom: 0.75rem; }
+.mb-8    { margin-bottom: 2rem; }
+
+/* ── Typography ─────────────────────────────────────────────────── */
+.text-xs   { font-size: 0.75rem;   line-height: 1rem; }
+.text-sm   { font-size: 0.875rem;  line-height: 1.25rem; }
+.text-base { font-size: 1rem;      line-height: 1.5rem; }
+.text-lg   { font-size: 1.125rem;  line-height: 1.75rem; }
+.text-xl   { font-size: 1.25rem;   line-height: 1.75rem; }
+.text-2xl  { font-size: 1.5rem;    line-height: 2rem; }
+.text-3xl  { font-size: 1.875rem;  line-height: 2.25rem; }
+.text-4xl  { font-size: 2.25rem;   line-height: 2.5rem; }
+.text-\[11px\]   { font-size: 11px; }
+.text-\[15px\]   { font-size: 15px; }
+.text-\[1\.1rem\] { font-size: 1.1rem; }
+
+.font-medium    { font-weight: 500; }
+.font-semibold  { font-weight: 600; }
+.font-bold      { font-weight: 700; }
+.font-extrabold { font-weight: 800; }
+.font-black     { font-weight: 900; }
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+.font-sans {
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.leading-tight   { line-height: 1.25; }
+.tracking-tight  { letter-spacing: -0.025em; }
+.tracking-wide   { letter-spacing: 0.025em; }
+.tracking-widest { letter-spacing: 0.1em; }
+.uppercase       { text-transform: uppercase; }
+.antialiased     { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.break-all       { word-break: break-all; }
+.text-center     { text-align: center; }
+.list-none       { list-style: none; }
+.resize-none     { resize: none; }
+.outline-none    { outline: none; }
+
+/* ── Text colors ────────────────────────────────────────────────── */
+.text-white    { color: #fff; }
+.text-gray-400 { color: #9ca3af; }
+.text-gray-500 { color: #6b7280; }
+.text-gray-600 { color: #4b5563; }
+.text-gray-700 { color: #374151; }
+.text-gray-900 { color: #111827; }
+.text-forest   { color: var(--forest); }
+.text-lime     { color: var(--lime); }
+.text-amber-400 { color: #fbbf24; }
+.text-amber-800 { color: #92400e; }
+.text-green-700 { color: #15803d; }
+
+/* ── Background colors ──────────────────────────────────────────── */
+.bg-white       { background-color: #fff; }
+.bg-cream       { background-color: var(--cream); }
+.bg-gray-50     { background-color: #f9fafb; }
+.bg-gray-100    { background-color: #f3f4f6; }
+.bg-gray-900    { background-color: #111827; }
+.bg-green-100   { background-color: #dcfce7; }
+.bg-amber-50    { background-color: #fffbeb; }
+.bg-lime        { background-color: var(--lime); }
+.bg-forest      { background-color: var(--forest); }
+.bg-forest-mid  { background-color: var(--forest-mid); }
+.bg-forest-dark { background-color: var(--forest-dark); }
+.bg-forest\/10  { background-color: rgb(21 47 30 / 0.1); }
+.bg-white\/10   { background-color: rgb(255 255 255 / 0.1); }
+.bg-white\/20   { background-color: rgb(255 255 255 / 0.2); }
+
+/* ── Borders ────────────────────────────────────────────────────── */
+.border   { border-width: 1px; border-style: solid; }
+.border-2 { border-width: 2px; border-style: solid; }
+.border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+.border-t { border-top-width: 1px; border-top-style: solid; }
+
+.border-gray-100  { border-color: #f3f4f6; }
+.border-gray-200  { border-color: #e5e7eb; }
+.border-gray-300  { border-color: #d1d5db; }
+.border-amber-200 { border-color: #fde68a; }
+.border-forest    { border-color: var(--forest); }
+.border-white\/10 { border-color: rgb(255 255 255 / 0.1); }
+.border-white\/20 { border-color: rgb(255 255 255 / 0.2); }
+
+/* ── Border radius ──────────────────────────────────────────────── */
+.rounded-lg   { border-radius: 0.5rem; }
+.rounded-xl   { border-radius: 0.75rem; }
+.rounded-2xl  { border-radius: 1rem; }
+.rounded-full { border-radius: 9999px; }
+
+/* ── Shadows ────────────────────────────────────────────────────── */
+.shadow-sm  { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+
+/* ── Transitions ────────────────────────────────────────────────── */
+.transition {
+  transition-property: color, background-color, border-color, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* ── Hover states ───────────────────────────────────────────────── */
+.hover\:opacity-90:hover    { opacity: 0.9; }
+.hover\:opacity-80:hover    { opacity: 0.8; }
+.hover\:bg-gray-50:hover    { background-color: #f9fafb; }
+.hover\:bg-gray-100:hover   { background-color: #f3f4f6; }
+.hover\:bg-forest:hover     { background-color: var(--forest); }
+.hover\:bg-forest-mid:hover { background-color: var(--forest-mid); }
+.hover\:bg-white\/10:hover  { background-color: rgb(255 255 255 / 0.1); }
+.hover\:bg-white\/20:hover  { background-color: rgb(255 255 255 / 0.2); }
+.hover\:text-forest:hover   { color: var(--forest); }
+.hover\:text-white:hover    { color: #fff; }
+
+/* ── Disabled states ────────────────────────────────────────────── */
+.disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+.disabled\:border-gray-300:disabled    { border-color: #d1d5db; }
+.disabled\:text-gray-400:disabled      { color: #9ca3af; }
+.disabled\:opacity-60:disabled         { opacity: 0.6; }
+.disabled\:hover\:bg-transparent:disabled:hover { background-color: transparent; }
+
+/* ── Focus states ───────────────────────────────────────────────── */
+.focus\:outline-none:focus  { outline: none; }
+.focus\:border-forest:focus { border-color: var(--forest); }
+.focus\:ring-2:focus {
+  box-shadow: 0 0 0 2px rgb(21 47 30 / 0.2);
+}
+.focus-visible\:ring-4:focus-visible {
+  box-shadow: 0 0 0 4px rgb(21 47 30 / 0.2);
+}
+
+/* ── Details/Summary (group-open rotate) ────────────────────────── */
+details[open] .group-open\:rotate-180 { transform: rotate(180deg); }
+summary::-webkit-details-marker { display: none; }
+details > summary { list-style: none; }
+.group-open\:rotate-180 {
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Custom component classes ───────────────────────────────────── */
+.nav-active { position: relative; font-weight: 700; color: var(--forest); }
+.nav-active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--forest);
+  border-radius: 2px 2px 0 0;
+}
+.pix-badge { border-radius: 0 12px 0 10px; }
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+/* Native <dialog> centering for browsers that need it */
+dialog {
+  margin: auto;
+}
+
+/* ── Responsive breakpoints ─────────────────────────────────────── */
+@media (min-width: 640px) {
+  .sm\:block           { display: block; }
+  .sm\:flex-row        { flex-direction: row; }
+  .sm\:items-center    { align-items: center; }
+  .sm\:items-end       { align-items: flex-end; }
+  .sm\:justify-between { justify-content: space-between; }
+  .sm\:col-span-2      { grid-column: span 2 / span 2; }
+  .sm\:grid-cols-2     { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:w-52            { width: 13rem; }
+  .sm\:px-7            { padding-left: 1.75rem; padding-right: 1.75rem; }
+  .sm\:p-7             { padding: 1.75rem; }
+  .sm\:p-8             { padding: 2rem; }
+  .sm\:pt-14           { padding-top: 3.5rem; }
+  .sm\:text-4xl        { font-size: 2.25rem; line-height: 2.5rem; }
+}
+
+@media (min-width: 1024px) {
+  .lg\:px-6  { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .lg\:py-14 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+}
