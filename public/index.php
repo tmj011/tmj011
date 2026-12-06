@@ -29,167 +29,366 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="csrf-token" content="<?= htmlspecialchars(app_csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
     <title>Consulta de cliente · Painel Nio</title>
     <link rel="stylesheet" href="assets/app.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-    tailwind.config = {
-      theme: { extend: {
-        colors: {
-          forest: { DEFAULT:'#152f1e', dark:'#0e2016', mid:'#1e4229' },
-          sage: '#cde0c9',
-          lime: '#3ecf6b',
-        },
-        fontFamily: { sans:['Inter','ui-sans-serif','system-ui','sans-serif'] }
-      }}
-    };
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-      /* Keep original classes working for JS hooks */
-      body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
-      #promo-dialog::backdrop { background: rgba(0,0,0,.55); backdrop-filter: blur(4px); }
+        /* ── Reset base ───────────────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+            background: #ffffff;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ── HEADER ───────────────────────────────────────────────── */
+        .topbar {
+            background: #0e2016;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            border-bottom: none;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -.01em;
+        }
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #3ecf6b;
+            color: #0e2016;
+            font-size: 1.1rem;
+            font-weight: 900;
+            display: grid;
+            place-items: center;
+        }
+        .brand strong { color: #3ecf6b; }
+        .topnav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .topnav a {
+            color: rgba(255,255,255,.7);
+            text-decoration: none;
+            font-size: .875rem;
+            font-weight: 600;
+            transition: color .15s;
+        }
+        .topnav a:hover { color: #fff; }
+        .nav-button {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 999px;
+            padding: 6px 18px;
+            color: rgba(255,255,255,.8);
+            font-size: .875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .15s;
+        }
+        .nav-button:hover { background: rgba(255,255,255,.1); }
+
+        /* ── MAIN WRAP ────────────────────────────────────────────── */
+        .page-wrap {
+            flex: 1;
+            padding: 2.5rem 1.5rem;
+            max-width: none;
+        }
+        @media (min-width: 768px) { .page-wrap { padding: 3rem 2rem; } }
+
+        /* ── HERO CARD ────────────────────────────────────────────── */
+        .hero-panel {
+            background: #cde0c9;
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            min-height: 200px;
+        }
+        .hero-copy { max-width: 520px; }
+        .hero-copy .eyebrow {
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: rgba(21,47,30,.55);
+            margin: 0 0 .75rem;
+        }
+        .hero-copy h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            line-height: 1.1;
+            color: #152f1e;
+            margin: 0 0 .75rem;
+        }
+        .hero-copy p {
+            font-size: .95rem;
+            color: rgba(21,47,30,.65);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Hero icon → repurposed as decorative blob area */
+        .hero-icon {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            display: none;
+        }
+        @media (min-width: 1024px) { .hero-icon { display: block; } }
+        .hero-icon::before {
+            content: '';
+            position: absolute;
+            right: -80px;
+            top: -60px;
+            width: 460px;
+            height: 460px;
+            border-radius: 55% 45% 35% 65% / 50% 55% 45% 50%;
+            background: #54e07a;
+            opacity: .75;
+        }
+        .hero-icon::after {
+            content: '';
+            position: absolute;
+            right: -20px;
+            top: 10px;
+            width: 380px;
+            height: 380px;
+            border-radius: 40% 60% 60% 40% / 55% 40% 60% 45%;
+            background: #3ecf6b;
+            opacity: .55;
+        }
+
+        /* ── QUERY CARD ───────────────────────────────────────────── */
+        .content-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 1px 4px rgba(0,0,0,.06);
+            max-width: 560px;
+        }
+        .section-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .section-heading .eyebrow {
+            font-size: .65rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: rgba(21,47,30,.45);
+            margin: 0 0 .4rem;
+        }
+        .section-heading h2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #152f1e;
+            margin: 0;
+        }
+        .secure-badge {
+            font-size: .72rem;
+            font-weight: 600;
+            color: #3ecf6b;
+            white-space: nowrap;
+            margin-top: .25rem;
+        }
+
+        /* ── FORM ─────────────────────────────────────────────────── */
+        .query-form { display: flex; flex-direction: column; gap: 1rem; }
+        .query-form label {
+            font-size: .8rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: .25rem;
+            display: block;
+        }
+        .query-form label .muted { font-weight: 400; color: #9ca3af; }
+        .query-form input[type="text"],
+        .query-form input[type="number"] {
+            width: 100%;
+            height: 48px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 14px;
+            padding: 0 1rem;
+            font-size: .95rem;
+            color: #152f1e;
+            outline: none;
+            transition: border-color .15s, box-shadow .15s;
+            font-family: inherit;
+            background: #fff;
+        }
+        .query-form input[type="text"]:focus {
+            border-color: #152f1e;
+            box-shadow: 0 0 0 3px rgba(21,47,30,.1);
+        }
+        .captcha-label {
+            font-size: .8rem !important;
+            font-weight: 600 !important;
+            color: rgba(21,47,30,.65) !important;
+        }
+        .captcha-actions {
+            display: flex;
+            gap: .75rem;
+            justify-content: flex-end;
+            margin-top: .25rem;
+        }
+        .button {
+            height: 44px;
+            padding: 0 1.25rem;
+            border-radius: 999px;
+            font-size: .875rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background .15s, opacity .15s;
+        }
+        .button.primary {
+            background: #152f1e;
+            color: #fff;
+        }
+        .button.primary:hover { background: #1e4229; }
+        .button.secondary {
+            background: transparent;
+            border: 1.5px solid #d1d5db;
+            color: #374151;
+        }
+        .button.secondary:hover { border-color: #9ca3af; }
+
+        .form-hint {
+            font-size: .72rem;
+            color: #9ca3af;
+            margin: 0;
+        }
+
+        /* ── NOTICE / ERROR ───────────────────────────────────────── */
+        .notice.error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 14px;
+            padding: .875rem 1.1rem;
+            font-size: .875rem;
+            font-weight: 500;
+            color: #b91c1c;
+            margin-top: .5rem;
+        }
+
+        /* ── PAGE FOOT ────────────────────────────────────────────── */
+        .page-foot {
+            font-size: .72rem;
+            color: #9ca3af;
+            text-align: center;
+            margin: 1.5rem 0 0;
+        }
+
+        /* ── PROMO DIALOG (max 400px) ─────────────────────────────── */
+        .promo-dialog {
+            max-width: 400px;
+            width: calc(100% - 2rem);
+            padding: 0;
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 25px 60px rgba(0,0,0,.35);
+            overflow: hidden;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            margin: 0;
+        }
+        .promo-dialog::backdrop {
+            background: rgba(0,0,0,.55);
+            backdrop-filter: blur(4px);
+        }
+        .promo-dialog img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        #close-promo {
+            position: absolute;
+            top: .6rem;
+            right: .6rem;
+            z-index: 10;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(0,0,0,.45);
+            border: none;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            line-height: 1;
+        }
+        #close-promo:hover { background: rgba(0,0,0,.65); }
     </style>
 </head>
-<body class="flex min-h-screen flex-col bg-white antialiased">
-
-<!-- HEADER -->
-<header class="topbar bg-[#0e2016]" style="display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:72px;">
-    <a class="brand flex items-center gap-2.5 no-underline" href="index.php">
-        <span class="brand-mark grid h-9 w-9 place-items-center rounded-lg bg-[#3ecf6b] text-lg font-black text-[#152f1e]">N</span>
-        <span class="text-[1.05rem] font-bold text-white tracking-tight">Painel <strong class="text-[#3ecf6b]">Nio</strong></span>
-    </a>
-    <nav class="topnav flex items-center gap-5 text-sm font-semibold">
-        <a href="gestao/painel.php" class="text-white/70 no-underline transition hover:text-white">Gestão</a>
-        <form action="gestao/painel.php" method="post" style="margin:0">
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(app_csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
-            <input type="hidden" name="action" value="logout">
-            <button class="nav-button rounded-full border border-white/25 px-4 py-1.5 text-white/80 bg-transparent cursor-pointer transition hover:bg-white/10" type="submit">Sair</button>
-        </form>
-    </nav>
+<body>
+<header class="topbar">
+    <a class="brand" href="index.php"><span class="brand-mark">N</span><span>Painel <strong>Nio</strong></span></a>
+    <nav class="topnav"><a href="gestao/painel.php">Gestão</a><form action="gestao/painel.php" method="post"><input type="hidden" name="csrf_token" value="<?= htmlspecialchars(app_csrf_token(), ENT_QUOTES, 'UTF-8') ?>"><input type="hidden" name="action" value="logout"><button class="nav-button" type="submit">Sair</button></form></nav>
 </header>
-
-<!-- MAIN -->
-<main class="page-wrap flex-1 px-4 py-10 sm:px-6 lg:px-8">
-  <div class="mx-auto max-w-6xl">
-
-    <!-- Hero card -->
-    <div class="relative overflow-hidden rounded-3xl bg-sage px-8 py-12 sm:px-12 sm:py-14 lg:min-h-[400px]">
-
-      <!-- Left column -->
-      <div class="relative z-10 max-w-lg">
-
-        <!-- hero-panel equivalent -->
-        <section class="hero-panel mb-0">
-          <div class="hero-copy">
-            <p class="eyebrow text-xs font-bold uppercase tracking-widest text-forest/60 mb-2">CONSULTA SEGURA</p>
-            <h1 class="text-4xl font-black leading-tight text-forest sm:text-5xl mb-3">Consulte as<br>dívidas do cliente</h1>
-            <p class="text-base text-forest/70 leading-relaxed">Digite o CPF para consultar os dados cadastrais e eventuais débitos.</p>
-          </div>
-        </section>
-
-        <!-- query-card equivalent -->
-        <section class="content-card query-card mt-8 bg-transparent shadow-none p-0 border-0">
-
-          <form id="consulta-form" class="query-form space-y-4" method="post" action="index.php">
+<main class="page-wrap">
+    <section class="hero-panel">
+        <div class="hero-copy"><p class="eyebrow">CONSULTA SEGURA</p><h1>Encontre informações do cliente</h1><p>Digite o CPF para consultar os dados cadastrais e eventuais débitos.</p></div>
+        <div class="hero-icon" aria-hidden="true">↗</div>
+    </section>
+    <section class="content-card query-card">
+        <div class="section-heading"><div><p class="eyebrow">NOVA CONSULTA</p><h2>CPF do cliente</h2></div><span class="secure-badge">● Conexão protegida</span></div>
+        <form id="consulta-form" class="query-form" method="post" action="index.php">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(app_csrf_token(), ENT_QUOTES, 'UTF-8') ?>">
-
-            <!-- CPF row -->
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-stretch">
-              <div class="relative flex-1">
-                <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-forest/40">
-                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
-                </span>
-                <label for="cpf" class="sr-only">CPF (somente números)</label>
-                <input id="cpf" name="cpf" inputmode="numeric" autocomplete="off"
-                    maxlength="11" minlength="11" pattern="[0-9]{11}"
-                    placeholder="CPF ou CNPJ" required
-                    class="h-14 w-full rounded-2xl border-0 bg-white pl-12 pr-4 text-base text-forest shadow-sm outline-none placeholder:text-forest/40 focus:ring-4 focus:ring-forest/15">
-              </div>
-              <button id="submit-button" class="button primary inline-flex h-14 items-center justify-center gap-2 rounded-2xl bg-forest px-7 font-bold text-white shadow-sm transition hover:bg-[#1e4229] focus:outline-none focus-visible:ring-4 focus-visible:ring-forest/20 whitespace-nowrap" type="submit">
-                Consultar dívidas
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/></svg>
-              </button>
-            </div>
-
-            <!-- Captcha row -->
-            <div class="flex flex-wrap items-center gap-3 rounded-2xl bg-white/60 px-5 py-3.5">
-              <label for="captcha-answer" class="captcha-label text-sm font-medium text-forest/70 m-0">
-                Verificação: <span id="captcha-question" class="font-bold text-forest"><?= htmlspecialchars(captcha_question(), ENT_QUOTES, 'UTF-8') ?></span> = ?
-              </label>
-              <input id="captcha-answer" name="captcha_answer" type="text" inputmode="numeric"
-                  pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required
-                  placeholder="R." class="h-9 w-16 rounded-xl border border-forest/20 bg-white px-3 text-center text-sm font-bold text-forest outline-none focus:border-forest/40 focus:ring-2 focus:ring-forest/10">
-              <div class="captcha-actions flex gap-2">
-                <button id="refresh-captcha" class="button secondary rounded-xl border border-forest/20 bg-white px-3 py-1.5 text-xs font-semibold text-forest/60 transition hover:border-forest/40 hover:text-forest" type="button">↻ Novo desafio</button>
-              </div>
-            </div>
-
-            <p class="form-hint text-xs text-forest/50">A consulta será registrada com o CPF mascarado para auditoria.</p>
-          </form>
-
-          <div id="consulta-message" class="notice error mt-4 rounded-2xl border border-red-200 bg-red-50 px-5 py-3.5 text-sm font-medium text-red-700" role="status" <?= $consultaError === '' ? 'hidden' : '' ?>>
-            <?= htmlspecialchars($consultaError, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>
-          </div>
-
-        </section>
-
-        <p class="page-foot mt-6 text-xs text-forest/40">Acesso restrito · Cada consulta fica registrada para auditoria.</p>
-      </div>
-
-      <!-- Right side: blob + floating cards (desktop only) -->
-      <div class="pointer-events-none absolute right-0 top-0 hidden h-full w-[50%] lg:block" aria-hidden="true">
-
-        <!-- Blob layers -->
-        <div class="absolute right-[-90px] top-[-80px] h-[480px] w-[480px] rounded-[55%_45%_35%_65%/_50%_55%_45%_50%] bg-[#54e07a] opacity-75"></div>
-        <div class="absolute right-[-30px] top-[10px] h-[400px] w-[400px] rounded-[40%_60%_60%_40%/_55%_40%_60%_45%] bg-[#3ecf6b] opacity-55"></div>
-
-        <!-- Card 1: Descontos -->
-        <div class="pointer-events-auto absolute left-[20px] top-[35px] w-52 rounded-2xl bg-white p-5 shadow-lg">
-          <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-gray-100 bg-gray-50">
-            <svg class="h-5 w-5 text-[#152f1e]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
-            </svg>
-          </div>
-          <p class="text-sm leading-snug text-gray-600">Consulte as opções de <strong class="text-gray-900">descontos</strong> disponíveis</p>
-        </div>
-
-        <!-- Card 2: Rapidez -->
-        <div class="pointer-events-auto absolute right-[25px] top-[85px] w-52 rounded-2xl bg-white p-5 shadow-lg">
-          <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-gray-100 bg-gray-50">
-            <svg class="h-5 w-5 text-[#152f1e]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
-            </svg>
-          </div>
-          <p class="text-sm leading-snug text-gray-600">Negocie o pagamento das suas contas em <strong class="text-gray-900">poucos minutos</strong></p>
-        </div>
-
-        <!-- Card 3: Pix -->
-        <div class="pointer-events-auto absolute left-[55px] bottom-[55px] w-52 rounded-2xl bg-white p-5 shadow-lg">
-          <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-gray-100 bg-gray-50">
-            <svg class="h-5 w-5 text-[#152f1e]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z"/>
-            </svg>
-          </div>
-          <p class="text-sm leading-snug text-gray-600">Pague com <strong class="text-gray-900">cartão de crédito</strong> em até 12x</p>
-        </div>
-
-      </div>
-    </div><!-- /hero card -->
-
-  </div>
+            <label for="cpf">CPF <span class="muted">(somente números)</span></label>
+            <input id="cpf" name="cpf" inputmode="numeric" autocomplete="off" maxlength="11" minlength="11" pattern="[0-9]{11}" placeholder="00000000000" required>
+            <label for="captcha-answer" class="captcha-label">Resolva a conta: <span id="captcha-question"><?= htmlspecialchars(captcha_question(), ENT_QUOTES, 'UTF-8') ?></span> = ?</label>
+            <input id="captcha-answer" name="captcha_answer" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
+            <div class="captcha-actions"><button id="refresh-captcha" class="button secondary" type="button">Novo desafio</button><button id="submit-button" class="button primary" type="submit">Consultar <span aria-hidden="true">→</span></button></div>
+            <p class="form-hint">A consulta será registrada com o CPF mascarado para auditoria.</p>
+        </form>
+        <div id="consulta-message" class="notice error" role="status" <?= $consultaError === '' ? 'hidden' : '' ?>><?= htmlspecialchars($consultaError, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></div>
+    </section>
+    <p class="page-foot">Acesso restrito · Cada consulta fica registrada para auditoria.</p>
 </main>
-
 <?php
 $promo = null;
 try { $promo = app_db()->query('SELECT filename, title, link_url FROM promos WHERE id = 1 AND active = 1')->fetch() ?: null; } catch (Throwable $exception) { }
 if (is_array($promo) && preg_match('/^[a-f0-9]{32}\.(?:png|jpg|webp)$/', (string) $promo['filename'])):
 ?>
-<dialog id="promo-dialog" class="promo-dialog" data-promo="<?= htmlspecialchars((string) $promo['filename'], ENT_QUOTES, 'UTF-8') ?>"
-  style="max-width:400px;width:calc(100% - 2rem);padding:0;border:none;border-radius:1rem;box-shadow:0 25px 60px rgba(0,0,0,.3);position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);">
-    <button id="close-promo" type="button" aria-label="Fechar propaganda"
-      style="position:absolute;top:.75rem;right:.75rem;z-index:10;width:2rem;height:2rem;border-radius:9999px;background:rgba(0,0,0,.45);border:none;color:#fff;font-size:1.25rem;font-weight:700;cursor:pointer;display:grid;place-items:center;line-height:1;">×</button>
+<dialog id="promo-dialog" class="promo-dialog" data-promo="<?= htmlspecialchars((string) $promo['filename'], ENT_QUOTES, 'UTF-8') ?>">
+    <button id="close-promo" type="button" aria-label="Fechar propaganda">×</button>
     <?php if ($promo['link_url'] !== ''): ?><a href="<?= htmlspecialchars((string) $promo['link_url'], ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer"><?php endif; ?>
-    <img src="/uploads/<?= htmlspecialchars((string) $promo['filename'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars((string) $promo['title'], ENT_QUOTES, 'UTF-8') ?>" style="display:block;width:100%;height:auto;border-radius:1rem;">
+    <img src="/uploads/<?= htmlspecialchars((string) $promo['filename'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars((string) $promo['title'], ENT_QUOTES, 'UTF-8') ?>">
     <?php if ($promo['link_url'] !== ''): ?></a><?php endif; ?>
 </dialog>
 <?php endif; ?>
